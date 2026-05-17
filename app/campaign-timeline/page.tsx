@@ -126,7 +126,7 @@ export default function CampaignTimeline() {
           
           rects
             .attr('x', d => newX(new Date(d.startDate)))
-            .attr('width', d => Math.max(newX(new Date(d.endDate)) - newX(new Date(d.startDate)), 2))
+            .attr('width', d => Math.max(newX(new Date(d.endDate)) - newX(new Date(d.startDate)), 2));
             
           (g.selectAll('.text-[rgba(0,212,255,0.05)]') as any)
             .call(d3.axisBottom(newX).ticks(8).tickSize(-innerHeight).tickFormat(() => ''))

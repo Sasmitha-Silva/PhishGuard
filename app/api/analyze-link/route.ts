@@ -17,7 +17,7 @@ async function traceRedirects(startUrl: string, maxRedirects = 5) {
       })
 
       if (res.status >= 300 && res.status < 400 && res.headers.has('location')) {
-        let location = res.headers.get('location')!
+        const location = res.headers.get('location')!
         // Handle relative redirects
         currentUrl = new URL(location, currentUrl).toString()
         chain.push(currentUrl)
